@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Midnight Pro Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧮</text></svg>">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+    <!-- Animated Background Elements -->
+    <div class="animated-bg">
+        <div class="particle p1"></div>
+        <div class="particle p2"></div>
+        <div class="particle p3"></div>
+        <div class="particle p4"></div>
+        <div class="particle p5"></div>
+        <div class="particle p6"></div>
+    </div>
+    
+    <!-- Floating Action Menu -->
+    <div class="fab-container">
+        <button class="fab-main" id="fab-main">
+            <i class="fas fa-calculator"></i>
+        </button>
+        <div class="fab-menu">
+            <button class="fab-item" id="copy-result" title="Copy Result">
+                <i class="far fa-copy"></i>
+            </button>
+            <button class="fab-item" id="paste-value" title="Paste">
+                <i class="far fa-clipboard"></i>
+            </button>
+            <button class="fab-item" id="clear-all" title="Clear All">
+                <i class="fas fa-trash-alt"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Status Bar (for mobile) -->
+        <div class="status-bar">
+            <div class="time" id="current-time">12:00</div>
+            <div class="battery">
+                <i class="fas fa-battery-full"></i>
+            </div>
+        </div>
+
+        <!-- App Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <h1 class="app-title">Midnight <span class="pro">Pro</span></h1>
+                <div class="mode-indicator" id="mode-indicator">
+                    <span class="mode-dot deg"></span>
+                    <span class="mode-text">DEG</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn" id="theme-btn" title="Theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="icon-btn" id="history-btn" title="History">
+                    <i class="far fa-clock"></i>
+                </button>
+                <button class="icon-btn menu-btn" id="menu-btn" title="More">
+                    <i class="fas fa-ellipsis-v"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Calculator Display -->
+        <div class="calculator-display">
+            <div class="expression-preview" id="expression-preview"></div>
+            <div class="display-wrapper">
+                <input type="text" 
+                       id="display" 
+                       readonly 
+                       placeholder="0" 
+                       aria-label="Calculator display"
+                       inputmode="none">
+                <button class="display-clear" id="display-clear">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="display-memory" id="display-memory">
+                <i class="fas fa-memory"></i> M: <span id="memory-value">0</span>
+            </div>
+        </div>
+
+        <!-- Tabs Navigation -->
+        <nav class="tabs-container">
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="calc">
+                    <i class="fas fa-calculator"></i>
+                    <span>Calculator</span>
+                </button>
+                <button class="tab-btn" data-tab="scientific">
+                    <i class="fas fa-flask"></i>
+                    <span>Scientific</span>
+                </button>
+                <button class="tab-btn" data-tab="conv">
+                    <i class="fas fa-exchange-alt"></i>
+                    <span>Converter</span>
+                </button>
+                <button class="tab-btn" data-tab="constants">
+                    <i class="fas fa-infinity"></i>
+                    <span>Constants</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Views -->
+        <main class="views-container">
+            <!-- Standard Calculator View -->
+            <div id="calc-view" class="view-section active">
+                <div class="keypad-grid basic">
+                    <button class="btn action-top" data-val="clear">
+                        <span class="btn-label">AC</span>
+                    </button>
+                    <button class="btn action-top" data-val="backspace">
+                        <i class="fas fa-backspace"></i>
+                    </button>
+                    <button class="btn action-top" data-val="(">
+                        <span class="btn-label">(</span>
+                    </button>
+                    <button class="btn action-top" data-val=")">
+                        <span class="btn-label">)</span>
+                    </button>
+                    <button class="btn action-top op" data-val="/">
+                        <span class="btn-label">÷</span>
+                    </button>
+
+                    <button class="btn num" data-val="7">
+                        <span class="btn-label">7</span>
+                    </button>
+                    <button class="btn num" data-val="8">
+                        <span class="btn-label">8</span>
+                    </button>
+                    <button class="btn num" data-val="9">
+                        <span class="btn-label">9</span>
+                    </button>
+                    <button class="btn op" data-val="*">
+                        <span class="btn-label">×</span>
+                    </button>
+                    <button class="btn memory-btn" data-key="mr">
+                        <i class="fas fa-memory"></i>
+                    </button>
+
+                    <button class="btn num" data-val="4">
+                        <span class="btn-label">4</span>
+                    </button>
+                    <button class="btn num" data-val="5">
+                        <span class="btn-label">5</span>
+                    </button>
+                    <button class="btn num" data-val="6">
+                        <span class="btn-label">6</span>
+                    </button>
+                    <button class="btn op" data-val="-">
+                        <span class="btn-label">−</span>
+                    </button>
+                    <button class="btn memory-btn" data-key="m+">
+                        <span class="btn-label">M+</span>
+                    </button>
+
+                    <button class="btn num" data-val="1">
+                        <span class="btn-label">1</span>
+                    </button>
+                    <button class="btn num" data-val="2">
+                        <span class="btn-label">2</span>
+                    </button>
+                    <button class="btn num" data-val="3">
+                        <span class="btn-label">3</span>
+                    </button>
+                    <button class="btn op" data-val="+">
+                        <span class="btn-label">+</span>
+                    </button>
+                    <button class="btn memory-btn" data-key="m-">
+                        <span class="btn-label">M-</span>
+                    </button>
+
+                    <button class="btn num" data-val="0">
+                        <span class="btn-label">0</span>
+                    </button>
+                    <button class="btn" data-val=".">
+                        <span class="btn-label">.</span>
+                    </button>
+                    <button class="btn" data-val="±">
+                        <span class="btn-label">±</span>
+                    </button>
+                    <button class="btn equal" data-val="=">
+                        <span class="btn-label">=</span>
+                    </button>
+                    <button class="btn memory-btn" data-key="mc">
+                        <span class="btn-label">MC</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Scientific View -->
+            <div id="scientific-view" class="view-section">
+                <div class="scientific-controls">
+                    <button class="sci-mode-btn active" data-mode="deg">DEG</button>
+                    <button class="sci-mode-btn" data-mode="rad">RAD</button>
+                    <button class="sci-mode-btn" data-mode="grad">GRAD</button>
+                </div>
+                <div class="keypad-grid scientific">
+                    <button class="btn sci" data-val="sin">sin</button>
+                    <button class="btn sci" data-val="cos">cos</button>
+                    <button class="btn sci" data-val="tan">tan</button>
+                    <button class="btn sci" data-val="asin">sin⁻¹</button>
+                    <button class="btn sci" data-val="acos">cos⁻¹</button>
+                    <button class="btn sci" data-val="atan">tan⁻¹</button>
+
+                    <button class="btn sci" data-val="log">log</button>
+                    <button class="btn sci" data-val="ln">ln</button>
+                    <button class="btn sci" data-val="exp">exp</button>
+                    <button class="btn sci" data-val="10^x">10ˣ</button>
+                    <button class="btn sci" data-val="e^x">eˣ</button>
+                    <button class="btn sci" data-val="yroot">ʸ√x</button>
+
+                    <button class="btn sci" data-val="^">xʸ</button>
+                    <button class="btn sci" data-val="sqrt">√</button>
+                    <button class="btn sci" data-val="cbrt">∛</button>
+                    <button class="btn sci" data-val="fact">x!</button>
+                    <button class="btn sci" data-val="abs">|x|</button>
+                    <button class="btn sci" data-val="mod">mod</button>
+
+                    <button class="btn sci" data-val="pi">π</button>
+                    <button class="btn sci" data-val="e">e</button>
+                    <button class="btn sci" data-val="rand">Rand</button>
+                    <button class="btn sci" data-val="hyp">hyp</button>
+                    <button class="btn sci" data-val="deg">°</button>
+                    <button class="btn sci" data-val="rad">rad</button>
+                </div>
+            </div>
+
+            <!-- Converter View -->
+            <div id="conv-view" class="view-section">
+                <div class="converter-container">
+                    <div class="converter-card">
+                        <div class="conv-header">
+                            <h3><i class="fas fa-exchange-alt"></i> Base Converter</h3>
+                            <button class="swap-btn" id="swap-bases">
+                                <i class="fas fa-random"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="conv-input-group">
+                            <div class="conv-label">
+                                <span>From</span>
+                                <select id="base-from" class="base-select">
+                                    <option value="10">Decimal (10)</option>
+                                    <option value="2">Binary (2)</option>
+                                    <option value="8">Octal (8)</option>
+                                    <option value="16">Hexadecimal (16)</option>
+                                </select>
+                            </div>
+                            <div class="input-with-action">
+                                <input type="text" 
+                                       id="conv-input" 
+                                       placeholder="Enter value..." 
+                                       autocomplete="off"
+                                       inputmode="numeric">
+                                <button class="input-clear" id="conv-clear">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="conv-arrow">
+                            <i class="fas fa-long-arrow-alt-down"></i>
+                        </div>
+
+                        <div class="conv-input-group">
+                            <div class="conv-label">
+                                <span>To</span>
+                                <select id="base-to" class="base-select">
+                                    <option value="2">Binary (2)</option>
+                                    <option value="10">Decimal (10)</option>
+                                    <option value="8">Octal (8)</option>
+                                    <option value="16">Hexadecimal (16)</option>
+                                </select>
+                            </div>
+                            <div class="input-with-action">
+                                <input type="text" 
+                                       id="conv-output" 
+                                       readonly 
+                                       placeholder="Result"
+                                       class="result-output">
+                                <button class="input-copy" id="copy-conv-result">
+                                    <i class="far fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <button class="conv-action-btn" id="do-convert">
+                            <i class="fas fa-sync-alt"></i>
+                            Convert
+                        </button>
+                        
+                        <div class="conv-history">
+                            <h4>Recent Conversions</h4>
+                            <div id="conv-history-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Constants View -->
+            <div id="constants-view" class="view-section">
+                <div class="constants-container">
+                    <h3><i class="fas fa-infinity"></i> Mathematical Constants</h3>
+                    <div class="constants-grid">
+                        <button class="constant-card" data-const="pi">
+                            <div class="const-icon">π</div>
+                            <div class="const-info">
+                                <h4>Pi</h4>
+                                <p>3.1415926535</p>
+                            </div>
+                        </button>
+                        <button class="constant-card" data-const="e">
+                            <div class="const-icon">e</div>
+                            <div class="const-info">
+                                <h4>Euler's Number</h4>
+                                <p>2.7182818284</p>
+                            </div>
+                        </button>
+                        <button class="constant-card" data-const="phi">
+                            <div class="const-icon">φ</div>
+                            <div class="const-info">
+                                <h4>Golden Ratio</h4>
+                                <p>1.6180339887</p>
+                            </div>
+                        </button>
+                        <button class="constant-card" data-const="sqrt2">
+                            <div class="const-icon">√2</div>
+                            <div class="const-info">
+                                <h4>Square Root of 2</h4>
+                                <p>1.4142135623</p>
+                            </div>
+                        </button>
+                        <button class="constant-card" data-const="sqrt3">
+                            <div class="const-icon">√3</div>
+                            <div class="const-info">
+                                <h4>Square Root of 3</h4>
+                                <p>1.7320508075</p>
+                            </div>
+                        </button>
+                        <button class="constant-card" data-const="gamma">
+                            <div class="const-icon">γ</div>
+                            <div class="const-info">
+                                <h4>Euler-Mascheroni</h4>
+                                <p>0.5772156649</p>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Quick Actions Bar -->
+        <div class="quick-actions">
+            <button class="quick-btn" id="copy-btn">
+                <i class="far fa-copy"></i>
+                <span>Copy</span>
+            </button>
+            <button class="quick-btn" id="paste-btn">
+                <i class="far fa-clipboard"></i>
+                <span>Paste</span>
+            </button>
+            <button class="quick-btn" id="clear-btn">
+                <i class="fas fa-eraser"></i>
+                <span>Clear</span>
+            </button>
+            <button class="quick-btn" id="share-btn">
+                <i class="fas fa-share-alt"></i>
+                <span>Share</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- History Panel -->
+    <div class="history-panel" id="history-panel">
+        <div class="history-header">
+            <h3><i class="far fa-clock"></i> Calculation History</h3>
+            <div class="history-actions">
+                <button class="hist-action-btn" id="export-hist">
+                    <i class="fas fa-download"></i>
+                </button>
+                <button class="hist-action-btn" id="clear-hist">
+                    <i class="fas fa-trash-alt"></i>
+                </button>
+                <button class="hist-action-btn" id="close-hist">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+        <div class="history-list" id="history-list">
+            <!-- History items will be added here -->
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Haptic Feedback Element -->
+    <div class="haptics" id="haptics"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
